@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arabic Alphabet Practice</title>
+    <!-- Load Tailwind CSS from CDN for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inter font from Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 p-4 sm:p-6 lg:p-8">
+
+    <div class="max-w-4xl mx-auto bg-white rounded-3xl shadow-xl border border-gray-200">
+
+        <!-- Top Navigation -->
+        <div class="flex justify-center p-4 space-x-4 border-b border-gray-200">
+            
+            <button class="px-6 py-2 text-lg font-medium text-white bg-blue-500 rounded-full shadow-lg transition-colors">
+                Alphabets
+            </button>
+           
+        </div>
+
+        <!-- Main Content Area -->
+        <div class="p-6 sm:p-10">
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-center text-gray-800 mb-8">
+                Arabic Alphabets
+            </h1>
+
+            <!-- Alphabet Grid - now with dir="rtl" for right-to-left layout -->
+            <div id="alphabet-grid" class="grid grid-cols-5 sm:grid-cols-6 md:grid-cols-7 lg:grid-cols-8 gap-4 sm:gap-6" dir="rtl">
+                <!-- Buttons will be dynamically added here by JavaScript -->
+            </div>
+        </div>
+    </div>
+	<div class="text-center">Created By Mohammad Ismail Khan</div>
+
+    <script>
+        const arabicAlphabet = [
+            'ا', 'ب', 'ت', 'ث', 'ج', 'ح', 'خ', 'د', 'ذ', 'ر', 'ز',
+            'س', 'ش', 'ص', 'ض', 'ط', 'ظ', 'ع', 'غ', 'ف', 'ق', 'ك',
+            'ل', 'م', 'ن', 'ه', 'و', 'ي'
+        ];
+
+        // A list of Tailwind color classes for the buttons
+        const colors = [
+            'bg-emerald-400', 'bg-yellow-400', 'bg-purple-400', 'bg-orange-400',
+            'bg-red-400', 'bg-blue-400', 'bg-pink-400', 'bg-indigo-400',
+            'bg-teal-400', 'bg-lime-400', 'bg-fuchsia-400', 'bg-cyan-400',
+            'bg-emerald-500', 'bg-yellow-500', 'bg-purple-500', 'bg-orange-500',
+            'bg-red-500', 'bg-blue-500', 'bg-pink-500', 'bg-indigo-500',
+            'bg-teal-500', 'bg-lime-500', 'bg-fuchsia-500', 'bg-cyan-500',
+            'bg-emerald-600', 'bg-yellow-600', 'bg-purple-600'
+        ];
+
+        const gridContainer = document.getElementById('alphabet-grid');
+
+        // Function to create a button for each letter
+        arabicAlphabet.forEach((letter, index) => {
+            const button = document.createElement('div');
+            // Get a color from the colors array, cycling through if there are more letters than colors
+            const colorClass = colors[index % colors.length];
+            button.className = `
+                flex items-center justify-center p-4 sm:p-6 rounded-2xl shadow-md
+                text-white text-3xl sm:text-4xl font-extrabold cursor-pointer
+                transform transition-transform hover:scale-105 active:scale-95
+                ${colorClass}
+            `;
+            button.textContent = letter;
+            gridContainer.appendChild(button);
+        });
+
+    </script>
+</body>
+</html>
